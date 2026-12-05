@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -93,7 +93,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-485d01fc63b59abcd3ee1bf1e8e2748d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -451,12 +451,12 @@ window.Quarto = {
 <p>To understand why Transformers and Attention have had such an impact, we first need to appreciate the limitations of the models that came before them, namely Recurrent Neural Networks (RNNs) and Convolutional Neural Networks (CNNs).</p>
 <section id="the-problem-with-cnns-and-rnns" class="level3 page-columns page-full" data-number="9.1.1">
 <h3 data-number="9.1.1" class="anchored" data-anchor-id="the-problem-with-cnns-and-rnns"><span class="header-section-number">9.1.1</span> The Problem with CNNs and RNNs</h3>
-<p>Recurrent Neural Networks (such as LSTMs and GRUs) were, for a long time, the model of choice for sequence processing tasks. Their recurrent nature makes them a natural fit for handling variable-length inputs like sentences. However, they have several drawbacks:</p>
 
 <div class="no-row-height column-margin column-container"><div class="marginnote marginnote-card" title="Intuition">
 <div class="marginnote-title"><i class="fa fa-lightbulb"></i> INTUITION</div>
 <p><strong>The Sequential Bottleneck</strong>: In RNNs, computing <span class="math inline">h_t</span> strictly requires <span class="math inline">h_{t-1}</span>. This serial computation prevents parallel execution across time on GPUs, making training on modern billion-token corpora prohibitively slow.</p>
-</div></div><ul>
+</div></div><p>Recurrent Neural Networks (such as LSTMs and GRUs) were, for a long time, the model of choice for sequence processing tasks. Their recurrent nature makes them a natural fit for handling variable-length inputs like sentences. However, they have several drawbacks:</p>
+<ul>
 <li>The sequential nature of RNNs prohibits parallelisation. Each step depends on the previous one, making them slow to train on long sequences.</li>
 <li>The context is computed from the past only, meaning the representation of a word only depends on the words that came before it. Bidirectional RNNs mitigate this, but they are even more computationally expensive.</li>
 <li>There is no explicit distinction between short-term and long-term dependencies; everything is handled by the same recurrent state, which can become a bottleneck.</li>
@@ -964,7 +964,11 @@ Figure&nbsp;9.5: The Transformer architecture, as described in the original pape
 \phi(i)^\top \phi(j) \approx \exp( - \lambda (i-j)^2).
 \end{equation}</span></p>
 <p>So such an embedding exists: it is the (infinite) Fourier series basis (the same as in the RBF kernel in SVM). As we cannot afford the luxury of an infinite embedding, we need to truncate the series. This is what was proposed in the original Transformer paper. For a positional encoding of dimension <span class="math inline">d_{pos}</span>, they propose:</p>
-<p><span class="math display">\begin{equation}
+
+<div class="no-row-height column-margin column-container"><div class="marginnote marginnote-card" title="Formula">
+<div class="marginnote-title"><i class="fa fa-calculator"></i> FORMULA</div>
+<p><strong>Relative Position Property</strong>: Because <span class="math inline">\sin(\omega(i+k)) = \sin(\omega i)\cos(\omega k) + \cos(\omega i)\sin(\omega k)</span>, any relative offset <span class="math inline">\phi(i+k)</span> can be represented as a linear combination of <span class="math inline">\phi(i)</span>, allowing the model to learn relative position offsets.</p>
+</div></div><p><span class="math display">\begin{equation}
 i \mapsto \phi(i) = \begin{bmatrix}
   \sin(\omega_1 i) \\
   \cos(\omega_1 i) \\
@@ -975,11 +979,7 @@ i \mapsto \phi(i) = \begin{bmatrix}
   \cos(\omega_{d_{pos}/2} i)
 \end{bmatrix} \quad \text{where } \omega_k = 1/10000^{2k/d_{pos}}
 \end{equation}</span></p>
-
-<div class="no-row-height column-margin column-container"><div class="marginnote marginnote-card" title="Formula">
-<div class="marginnote-title"><i class="fa fa-calculator"></i> FORMULA</div>
-<p><strong>Relative Position Property</strong>: Because <span class="math inline">\sin(\omega(i+k)) = \sin(\omega i)\cos(\omega k) + \cos(\omega i)\sin(\omega k)</span>, any relative offset <span class="math inline">\phi(i+k)</span> can be represented as a linear combination of <span class="math inline">\phi(i)</span>, allowing the model to learn relative position offsets.</p>
-</div></div><p>The advantage of using a positional encoding, as opposed to hard-coding positional relationships as in a CNN, is that the position is treated as just another piece of information. It can be transformed, combined with other features, or even ignored by the network. It is up to the training process to learn how to best use this information.</p>
+<p>The advantage of using a positional encoding, as opposed to hard-coding positional relationships as in a CNN, is that the position is treated as just another piece of information. It can be transformed, combined with other features, or even ignored by the network. It is up to the training process to learn how to best use this information.</p>
 
 <div class="no-row-height column-margin column-container"><div class="seealso seealso-card">
 <div class="seealso-title"><i class="fa fa-book-open"></i> SEE ALSO</div>

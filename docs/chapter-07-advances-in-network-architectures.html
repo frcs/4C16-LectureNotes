@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -73,7 +73,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-485d01fc63b59abcd3ee1bf1e8e2748d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -451,7 +451,6 @@ Figure&nbsp;7.1: AlexNet Architecture (2012).
 <p>Networks like AlexNet, VGG, ResNet, and GoogLeNet have been trained on vast datasets such as ImageNet, which contains millions of images across thousands of categories. As a result, the filters learned by their convolutional layers are highly generic and effective for a wide range of visual tasks. These features can be repurposed for your specific application.</p>
 <p>Instead of training a new network to learn visual features, you can reuse the ones from a pre-trained model. The process involves taking a pre-trained network, removing its final classification layers, and replacing them with your own, specialised layers designed for your specific task.</p>
 <p>Depending on the size of your training dataset, you might choose to redesign only the final layer (e.g., FC8) or several of the later layers (e.g., C5, FC6, FC7, FC8). Redesigning more layers requires a larger amount of training data.</p>
-<p>If you have a sufficient number of training samples, you can also <em>fine-tune</em> the imported layers by allowing backpropagation to update their weights. This adapts the pre-trained features to better suit your specific application. If your dataset is small, it is generally better to <em>freeze</em> the weights of the imported layers to prevent overfitting.</p>
 
 <div class="no-row-height column-margin column-container"><div class="marginnote marginnote-card" title="Rule of Thumb">
 <div class="marginnote-title"><i class="fa fa-tools"></i> RULE OF THUMB</div>
@@ -460,7 +459,8 @@ Figure&nbsp;7.1: AlexNet Architecture (2012).
 <li><strong>Small dataset</strong>: Freeze feature extractor, train only new classification head.</li>
 <li><strong>Large dataset</strong>: Train head first, then unfreeze backbone with a <span class="math inline">10\times</span> smaller learning rate.</li>
 </ul>
-</div></div><p>In PyTorch, you can freeze the weights of a layer by instructing PyTorch not to update the weights during backprobagation. For instance, the following code freezes the all the weights in <code>layer3</code> of <code>model</code>:</p>
+</div></div><p>If you have a sufficient number of training samples, you can also <em>fine-tune</em> the imported layers by allowing backpropagation to update their weights. This adapts the pre-trained features to better suit your specific application. If your dataset is small, it is generally better to <em>freeze</em> the weights of the imported layers to prevent overfitting.</p>
+<p>In PyTorch, you can freeze the weights of a layer by instructing PyTorch not to update the weights during backprobagation. For instance, the following code freezes the all the weights in <code>layer3</code> of <code>model</code>:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Freeze weights in layer named `layer3`</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, layer <span class="kw">in</span> model.named_children():</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> name <span class="kw">in</span> [<span class="st">'layer3'</span>]:</span>
@@ -591,7 +591,7 @@ Figure&nbsp;7.5: The same sequential network, with parallel paths.
 <div id="fig-GoogLeNet2" class="quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-GoogLeNet2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/GoogLeNet2.png" class="img-fluid figure-img" style="width:40em">
+<img src="figures/GoogLeNet2.png" class="img-fluid figure-img" style="width:42em">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-GoogLeNet2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7.6: GoogLeNet Architecture (2015). The network is made of a sequence of inception modules (first one being highlighted in green).

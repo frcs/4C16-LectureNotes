@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-485d01fc63b59abcd3ee1bf1e8e2748d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -117,7 +117,7 @@ window.Quarto = {
 <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating slimcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -356,14 +356,17 @@ window.Quarto = {
   <li><a href="#average-precision" id="toc-average-precision" class="nav-link" data-scroll-target="#average-precision"><span class="header-section-number">4.2.2</span> Average Precision</a></li>
   </ul></li>
   <li><a href="#metrics-for-multiclass-classification" id="toc-metrics-for-multiclass-classification" class="nav-link" data-scroll-target="#metrics-for-multiclass-classification"><span class="header-section-number">4.3</span> Metrics for Multiclass Classification</a></li>
-  <li><a href="#the-three-essential-datasets-training-validation-and-testing" id="toc-the-three-essential-datasets-training-validation-and-testing" class="nav-link" data-scroll-target="#the-three-essential-datasets-training-validation-and-testing"><span class="header-section-number">4.4</span> The Three Essential Datasets: Training, Validation, and Testing</a></li>
+  <li><a href="#the-three-essential-datasets-training-validation-and-testing" id="toc-the-three-essential-datasets-training-validation-and-testing" class="nav-link" data-scroll-target="#the-three-essential-datasets-training-validation-and-testing"><span class="header-section-number">4.4</span> The Three Essential Datasets: Training, Validation, and Testing</a>
+  <ul class="collapse">
+  <li><a href="#choosing-dataset-sizes" id="toc-choosing-dataset-sizes" class="nav-link" data-scroll-target="#choosing-dataset-sizes"><span class="header-section-number">4.4.1</span> Choosing Dataset Sizes</a></li>
+  </ul></li>
   <li><a href="#takeaways" id="toc-takeaways" class="nav-link" data-scroll-target="#takeaways"><span class="header-section-number">4.5</span> Takeaways</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01-linear-regression.html">Introduction to Machine Learning</a></li><li class="breadcrumb-item"><a href="./chapter-04-evaluating-classifier-performance.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Evaluating Classifier Performance</span></a></li></ol></nav>
 <div class="quarto-title">
@@ -385,24 +388,14 @@ window.Quarto = {
 
 
 <p>In the preceding chapters, we have explored a variety of classification algorithms, including Logistic Regression, Support Vector Machines (SVMs), Decision Trees, and <span class="math inline">k</span>-Nearest Neighbours (<span class="math inline">k</span>-NN). We have seen how each of these models learns to draw a decision boundary to separate different classes in our feature space.</p>
-<div id="fig-dataset04" class="quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-dataset04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/compare-classifiers-decision-boundary-1.svg" class="img-fluid figure-img" style="width:26em">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dataset04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.1: Classification results for some popular classifiers on a sample dataset.
-</figcaption>
-</figure>
-</div>
-<p>Looking at these plots gives us a qualitative sense of how the classifiers behave, but it is not enough. To build effective machine learning systems, we need to move beyond visual intuition. We need a rigorous, quantitative way to answer critical questions:</p>
+<p>Visualising decision boundaries gives us a qualitative sense of how these classifiers behave, but it is not enough. To build effective machine learning systems, we need to move beyond visual intuition. We need a rigorous, quantitative way to answer critical questions:</p>
 <ul>
 <li>How do we measure the performance of a single classifier?</li>
 <li>How do we compare the performance of different classifiers?</li>
 <li>How do we select the best model for our specific problem?</li>
 </ul>
 <p>To do this, we need to establish a set of standard, objective <strong>evaluation metrics</strong> that allow us to score and compare models in a consistent and meaningful way.</p>
-<section id="metrics-for-binary-classification" class="level2" data-number="4.1">
+<section id="metrics-for-binary-classification" class="level2 page-columns page-full" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="metrics-for-binary-classification"><span class="header-section-number">4.1</span> Metrics for Binary Classification</h2>
 <p>Let us begin with the most common scenario: binary classification. Here, the outcome belongs to one of two classes, which we typically label as <strong>positive</strong> (class 1) and <strong>negative</strong> (class 0). For any prediction our classifier makes, there are four possible outcomes:</p>
 <ul>
@@ -412,11 +405,9 @@ Figure&nbsp;4.1: Classification results for some popular classifiers on a sample
 <li><strong>False Negative (FN)</strong>: The model incorrectly predicts the negative class. (Predicts 0, but the true class is 1). This is also known as a <strong>Type II error</strong>.</li>
 </ul>
 <p>These four outcomes form the basis of nearly all binary classification metrics.</p>
-<section id="the-confusion-matrix" class="level3" data-number="4.1.1">
+<section id="the-confusion-matrix" class="level3 page-columns page-full" data-number="4.1.1">
 <h3 data-number="4.1.1" class="anchored" data-anchor-id="the-confusion-matrix"><span class="header-section-number">4.1.1</span> The Confusion Matrix</h3>
 <p>The most fundamental tool for summarising a classifier’s performance is the <strong>confusion matrix</strong>. It is a simple table that lays out the counts of TP, TN, FP, and FN, providing a complete picture of the model’s predictions versus the actual ground truth.</p>
-<div id="tbl:CM" class="columns">
-<div class="column" style="width:26em;">
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -438,54 +429,52 @@ Figure&nbsp;4.1: Classification results for some popular classifiers on a sample
 </tr>
 </tbody>
 </table>
-<p>The structure of a confusion matrix.</p>
+<p>Note that row and column conventions vary across libraries (for example, <code>scikit-learn</code> places actual labels on rows and predicted labels on columns), so always check the axis labels.</p>
+<p>For example, <a href="#fig-dataset04" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> compares an RBF SVM and a Decision Tree on a 400-sample two-moons test set, and the accompanying confusion matrices show how two models with similar overall accuracy (<span class="math inline">89.5\%</span> vs.&nbsp;<span class="math inline">88.5\%</span>) can make different balances of false positives and false negatives.</p>
+
+<div class="no-row-height column-margin column-container"><div id="fig-dataset04" class="quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dataset04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/compare-classifiers-decision-boundary-rbf-dt.svg" class="img-fluid figure-img" style="width:13em">
 </div>
-</div>
-<p>For example, the confusion matrices for the classifiers shown in <a href="#fig-dataset04" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> are as follows:</p>
-<div id="tbl-panel" class="quarto-layout-panel anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.1: Confusion Matrices for the classifiers shown in <a href="#fig-dataset04" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dataset04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Decision boundaries for an RBF SVM and a Decision Tree evaluated on a 400-sample two-moons test set.
 </figcaption>
-<div aria-describedby="tbl-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-panel" style="flex-basis: 50.0%;justify-content: center;">
-<div id="tbl-CM-RBFSVM" class="quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-subfloat-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-CM-RBFSVM-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) RBF SVM classifier.
+</figure>
+</div></div><div id="tbl-CM-RBFSVM" class="quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-CM-RBFSVM-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4.1: Confusion matrix for the RBF SVM classifier (<a href="#fig-dataset04" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>).
 </figcaption>
 <div aria-describedby="tbl-CM-RBFSVM-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">Actual: 0</th>
-<th style="text-align: left;">Actual: 1</th>
+<th></th>
+<th style="text-align: center;">Actual: 0</th>
+<th style="text-align: center;">Actual: 1</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Predicted: 0</td>
-<td style="text-align: left;">TN=162</td>
-<td style="text-align: left;">FN=17</td>
+<td>Predicted: 0</td>
+<td style="text-align: center;">TN=162</td>
+<td style="text-align: center;">FN=17</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Predicted: 1</td>
-<td style="text-align: left;">FP=25</td>
-<td style="text-align: left;">TP=196</td>
+<td>Predicted: 1</td>
+<td style="text-align: center;">FP=25</td>
+<td style="text-align: center;">TP=196</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-</div>
-<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-panel" style="flex-basis: 50.0%;justify-content: center;">
 <div id="tbl-CM-DT" class="quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-subfloat-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-CM-DT-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) Decision Tree classifier.
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-CM-DT-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4.2: Confusion matrix for the Decision Tree classifier (<a href="#fig-dataset04" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>).
 </figcaption>
 <div aria-describedby="tbl-CM-DT-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -512,11 +501,6 @@ Table&nbsp;4.1: Confusion Matrices for the classifiers shown in <a href="#fig-da
 </div>
 </figure>
 </div>
-</div>
-</div>
-</div>
-</figure>
-</div>
 <p>While the confusion matrix is comprehensive, it is often useful to distill these counts into a few key summary statistics.</p>
 </section>
 <section id="accuracy" class="level3" data-number="4.1.2">
@@ -532,12 +516,12 @@ Table&nbsp;4.1: Confusion Matrices for the classifiers shown in <a href="#fig-da
 <p>To get a more nuanced view, we often turn to two complementary metrics: precision and recall.</p>
 <p><strong>Recall</strong>, also known as <strong>Sensitivity</strong> or the <strong>True Positive Rate (TPR)</strong>, answers the question: <em>Of all the actual positive examples, what fraction did we correctly identify?</em></p>
 <p><span class="math display">
-\mathrm{Recall} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}} = p(\hat{y}=1 | y=1)
+\mathrm{Recall} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}} = p(\hat{y}=1 \mid y=1)
 </span></p>
 <p>High recall is crucial in applications where failing to detect a positive case has severe consequences (e.g., medical screening, fraud detection). We want to minimise false negatives.</p>
 <p><strong>Precision</strong> answers the question: <em>Of all the examples we predicted as positive, what fraction were actually positive?</em></p>
 <p><span class="math display">
-\mathrm{Precision} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}} = p(y=1 | \hat{y}=1)
+\mathrm{Precision} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}} = p(y=1 \mid \hat{y}=1)
 </span></p>
 <p>High precision is important when the cost of a false positive is high (e.g., a spam filter marking an important email as spam).</p>
 <p>There is often a trade-off between precision and recall. A model that is very aggressive in predicting positives will have high recall but may have low precision. A model that is very conservative will have high precision but may have low recall.</p>
@@ -552,17 +536,8 @@ F_{1} = 2 \cdot \frac{\mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precisio
 <section id="the-importance-of-using-multiple-metrics" class="level3" data-number="4.1.5">
 <h3 data-number="4.1.5" class="anchored" data-anchor-id="the-importance-of-using-multiple-metrics"><span class="header-section-number">4.1.5</span> The Importance of Using Multiple Metrics</h3>
 <p>It is critical to understand that a single metric rarely tells the whole story. Relying on just one can be dangerously misleading, as a classifier can easily be designed to perform perfectly on one metric while being terrible in practice.</p>
-<div id="callout-example-dummydataset" class="callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Example
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Consider a dataset with 100 examples: 15 are positive (class 1) and 85 are negative (class 0).</p>
+<div id="exm-dummy-dataset" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4.1</strong></span> Consider a dataset with 100 examples: 15 are positive (class 1) and 85 are negative (class 0).</p>
 <ul>
 <li><p><strong>Classifier A</strong> always predicts positive (1). Its confusion matrix is: TN=0, FN=0, FP=85, TP=15. Its recall is <span class="math inline">15/(15+0) = 100\%</span>, which sounds perfect! However, its precision is a dismal <span class="math inline">15/(15+85) = 15\%</span>.</p></li>
 <li><p><strong>Classifier B</strong> always predicts negative (0). Its confusion matrix is: TN=85, FN=15, FP=0, TP=0. Its accuracy is <span class="math inline">(85+0)/100 = 85\%</span>, which seems quite good. But its recall is <span class="math inline">0/(0+15) = 0\%</span>. It fails to find any of the positive cases.</p></li>
@@ -570,17 +545,16 @@ Example
 <p>Both classifiers are useless, but you need at least two metrics (e.g., precision and recall, or recall and accuracy) to see the full picture.</p>
 <p><strong>Conclusion: Never evaluate a classifier with a single metric in isolation.</strong></p>
 </div>
-</div>
 </section>
 </section>
 <section id="visualising-performance-the-roc-curve" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="visualising-performance-the-roc-curve"><span class="header-section-number">4.2</span> Visualising Performance: The ROC Curve</h2>
-<p>Many classifiers, like logistic regression, do not output a hard 0 or 1 label directly. Instead, they produce a score or probability. We then apply a <strong>threshold</strong> to this score to make the final classification (e.g., predict 1 if score &gt; 0.5).</p>
+<p>Many classifiers, like logistic regression, do not output a hard 0 or 1 label directly. Instead, they produce a score or probability. We then apply a <strong>threshold</strong> to this score to make the final classification (e.g., predict 1 if <span class="math inline">\text{score} &gt; 0.5</span>).</p>
 <p>Changing this threshold allows us to trade off between the True Positive Rate (Recall) and the <strong>False Positive Rate (FPR)</strong>, which is the proportion of negatives that are incorrectly labelled as positive.</p>
 <p><span class="math display">
-\mathrm{FPR} = \frac{\mathrm{FP}}{\mathrm{FP} + \mathrm{TN}} = p(\hat{y}=1 | y=0)
+\mathrm{FPR} = \frac{\mathrm{FP}}{\mathrm{FP} + \mathrm{TN}} = p(\hat{y}=1 \mid y=0)
 </span></p>
-<p>The <strong>Receiver Operating Characteristic (ROC) curve</strong> is a powerful tool that visualises this trade-off. It is created by plotting the TPR (y-axis) against the FPR (x-axis) for every possible threshold value.</p>
+<p>The <strong>Receiver Operating Characteristic (ROC) curve</strong> is a powerful tool that visualises this trade-off. It is created by plotting the TPR (y-axis) against the FPR (x-axis) for every possible threshold value (see <a href="#fig-roc-curve-example" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>).</p>
 <div id="fig-roc-curve-example" class="quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-roc-curve-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -593,36 +567,38 @@ Figure&nbsp;4.2: An example of Receiver Operating Characteristic (ROC) curves fo
 </div>
 <ul>
 <li>A <strong>perfect classifier</strong> would achieve a TPR of 1 and an FPR of 0, corresponding to the top-left corner of the plot.</li>
-<li>A <strong>random classifier</strong> (e.g., flipping a coin) would produce a diagonal line from (0,0) to (1,1). Any useful classifier must perform above this line.</li>
+<li>A <strong>random classifier</strong> (e.g., flipping a coin) would produce a diagonal line from <span class="math inline">(0,0)</span> to <span class="math inline">(1,1)</span>. Any useful classifier must perform above this line.</li>
 <li>The closer the curve is to the top-left corner, the better the classifier.</li>
 </ul>
-<div id="fig-roc-curves-comparison" class="quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-roc-curves-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/compare-classifiers-ROC.svg" class="img-fluid figure-img" style="width:26em">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-roc-curves-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.3: ROC curves for the classifiers from <a href="#fig-dataset04" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>.
-</figcaption>
-</figure>
-</div>
 <section id="area-under-the-curve-auc" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="area-under-the-curve-auc"><span class="header-section-number">4.2.1</span> Area Under the Curve (AUC)</h3>
 <p>While the ROC curve provides a comprehensive view, it is often convenient to summarise it with a single number: the <strong>Area Under the Curve (AUC)</strong>.</p>
 <p><span class="math display">
 \mathrm{AUC} = \int_0^1 \mathrm{TPR}(\mathrm{FPR}) \, d\mathrm{FPR}
 </span></p>
-<p>The AUC can be interpreted as the probability that the classifier will rank a randomly chosen positive instance higher than a randomly chosen negative one. A perfect classifier has an AUC of 1.0, while a random classifier has an AUC of 0.5.</p>
+<p>The AUC can be interpreted as the probability that the classifier will rank a randomly chosen positive instance higher than a randomly chosen negative one. A perfect classifier has an AUC of 1.0, while a random classifier has an AUC of 0.5. <a href="#fig-roc-curves-comparison" class="quarto-xref">Figure&nbsp;<span>4.3</span></a> shows the ROC curves and corresponding AUC scores for five classifiers trained on the same two-moons dataset as <a href="#fig-dataset04" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>.</p>
+<div id="fig-roc-curves-comparison" class="quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-roc-curves-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/compare-classifiers-ROC.svg" class="img-fluid figure-img" style="width:26em">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-roc-curves-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.3: ROC curves and AUC scores for five classifiers on the two-moons dataset from <a href="#fig-dataset04" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>.
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="average-precision" class="level3" data-number="4.2.2">
 <h3 data-number="4.2.2" class="anchored" data-anchor-id="average-precision"><span class="header-section-number">4.2.2</span> Average Precision</h3>
 <p>Similarly, one can plot a <strong>Precision-Recall curve</strong> and compute the area under it, which is known as the <strong>Average Precision (AP)</strong>. This metric is particularly informative for highly imbalanced datasets where the number of negatives far outweighs the number of positives.</p>
-<p>It is implemented slightly differently from the ROC-AUC: <span class="math display">
+<p>It is implemented slightly differently from the ROC-AUC:</p>
+<p><span class="math display">
 \mathrm{AP} = \sum_{i=1}^n \mathrm{Precision}_i \times \left(\mathrm{Recall}_i-\mathrm{Recall}_{i-1}\right)
-</span> where <span class="math inline">\mathrm{Recall}_i</span> and <span class="math inline">\mathrm{Precision}_i</span> are the precision and recall values taken at <span class="math inline">n</span> different threshold values <span class="math inline">T_i</span>, and <span class="math inline">\mathrm{Recall}_0=0</span>.</p>
+</span></p>
+<p>where <span class="math inline">\mathrm{Recall}_i</span> and <span class="math inline">\mathrm{Precision}_i</span> are the precision and recall values evaluated at <span class="math inline">n</span> thresholds <span class="math inline">T_i</span> ordered from highest to lowest (so that <span class="math inline">\mathrm{Recall}_i</span> is non-decreasing from <span class="math inline">\mathrm{Recall}_0=0</span> to <span class="math inline">1</span>).</p>
 </section>
 </section>
-<section id="metrics-for-multiclass-classification" class="level2" data-number="4.3">
+<section id="metrics-for-multiclass-classification" class="level2 page-columns page-full" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="metrics-for-multiclass-classification"><span class="header-section-number">4.3</span> Metrics for Multiclass Classification</h2>
 <p>When we have more than two classes, the concepts of precision and recall do not apply directly. The confusion matrix becomes a <span class="math inline">K \times K</span> table for a <span class="math inline">K</span>-class problem.</p>
 <table class="caption-top table">
@@ -665,34 +641,27 @@ Figure&nbsp;4.3: ROC curves for the classifiers from <a href="#fig-dataset04" cl
 \mathrm{MicroPrecision} = \frac{\sum \mathrm{TP}_k}{\sum \mathrm{TP}_k + \sum \mathrm{FP}_k}
 </span></p></li>
 </ul>
-<div id="callout-example-micromacrometrics" class="callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Example
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Given <code>y_true = [0, 1, 2, 0, 1, 2, 2]</code> and <code>y_pred = [0, 2, 1, 0, 0, 1, 0]</code></p>
-<p>we have <span class="math inline">\mathrm{TP}_0 = 2</span>, <span class="math inline">\mathrm{TP}_1 = 0</span>, <span class="math inline">\mathrm{TP}_2 = 0</span>, <span class="math inline">\mathrm{FP}_0 = 2</span>, <span class="math inline">\mathrm{FP}_1 = 2</span>, <span class="math inline">\mathrm{FP}_2 = 1</span></p>
-<p><span class="math display">
-\mathrm{MicroPrecision} = \frac{2 + 0 + 0}{ (2 + 0 + 0) + (2 + 2 + 1)} = 0.286
-</span></p>
-<p><span class="math display">
-\mathrm{MacroPrecision} = \frac{1}{3} \left( \frac{2}{2+2} +  \frac{0}{0  +
-    2} +
-  \frac{0}{0 + 1} \right) = 0.167
-</span></p>
-</div>
-</div>
-<p>A popular macro-averaged metric is the <strong>mean Average Precision (mAP)</strong>, which is the average of the Average Precision (AP) scores across all classes:</p>
+<p>Note that in single-label multiclass classification (where each example belongs to exactly one class), every false positive for one class is simultaneously a false negative for another, so <span class="math inline">\sum \mathrm{FP}_k = \sum \mathrm{FN}_k</span>. Consequently, <span class="math inline">\mathrm{MicroPrecision} = \mathrm{MicroRecall} = \mathrm{Micro\text{-}}F_1 = \mathrm{Accuracy}</span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="marginnote marginnote-card" title="Example">
+<div class="marginnote-title"><i class="fa fa-info-circle"></i> EXAMPLE</div>
+<p>Given <code>y_true = [0, 1, 2, 0, 1, 2, 2]</code> and <code>y_pred = [0, 2, 1, 0, 0, 1, 0]</code>, we have <span class="math inline">\mathrm{TP}_0 = 2</span>, <span class="math inline">\mathrm{TP}_1 = 0</span>, <span class="math inline">\mathrm{TP}_2 = 0</span>, <span class="math inline">\mathrm{FP}_0 = 2</span>, <span class="math inline">\mathrm{FP}_1 = 2</span>, <span class="math inline">\mathrm{FP}_2 = 1</span>, so:</p>
+<p><span class="math display">\begin{aligned}
+&amp;\mathrm{MicroPrecision} \\
+&amp;\quad = \frac{2 + 0 + 0}{(2 + 0 + 0) + (2 + 2 + 1)} \\
+&amp;\quad = \frac{2}{7} \approx 0.286
+\end{aligned}</span></p>
+<p><span class="math display">\begin{aligned}
+&amp;\mathrm{MacroPrecision} \\
+&amp;\quad = \frac{1}{3} \left( \frac{2}{2+2} + \frac{0}{0+2} + \frac{0}{0+1} \right) \\
+&amp;\quad = \frac{1}{6} \approx 0.167
+\end{aligned}</span></p>
+</div></div><p>A popular macro-averaged metric is the <strong>mean Average Precision (mAP)</strong>, which is the average of the Average Precision (AP) scores across all classes:</p>
 <p><span class="math display">
 \mathrm{mAP} = \frac{1}{K} \sum_{k=1}^K \mathrm{AP}_k
 </span></p>
 </section>
-<section id="the-three-essential-datasets-training-validation-and-testing" class="level2" data-number="4.4">
+<section id="the-three-essential-datasets-training-validation-and-testing" class="level2 page-columns page-full" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="the-three-essential-datasets-training-validation-and-testing"><span class="header-section-number">4.4</span> The Three Essential Datasets: Training, Validation, and Testing</h2>
 <p>Now that we have our metrics, we must be careful about <em>what data</em> we use to compute them. A robust evaluation workflow requires splitting our data into three distinct sets:</p>
 <ol type="1">
@@ -700,14 +669,21 @@ Example
 <li><p><strong>Validation (or Development) Set</strong>: This set is used to tune the model’s <strong>hyperparameters</strong>—the configuration settings that are not learned directly, such as the learning rate, the value of <span class="math inline">k</span> in <span class="math inline">k</span>-NN, or the strength of regularisation. We choose the hyperparameters that yield the best performance on the validation set.</p></li>
 <li><p><strong>Test Set</strong>: This set is held out until the very end. It is used only once to provide a final, unbiased estimate of the chosen model’s performance on unseen data. <strong>You must never tune your model based on its performance on the test set.</strong> Doing so would be a form of data leakage, and your final performance metric would be an overly optimistic and invalid estimate of how the model will perform in the real world.</p></li>
 </ol>
-<p>This separation is crucial to avoid overfitting. A model can easily memorise the training set, so good performance there means little. By tuning on a separate validation set, we get a more realistic estimate of generalisation. As tuning is essentially a form of training, performance on the dev set is also tainted. The final test set provides the ultimate, honest assessment.</p>
-<p>How large do the dev/test sets need to be?</p>
+<p>This separation is crucial to avoid overfitting. A model can easily memorise the training set, so good performance there means little. By tuning on a separate validation set, we get a more realistic estimate of generalisation. Because hyperparameter tuning is itself a form of fitting to the validation set, validation performance can also become optimistically biased over many iterations; the final test set provides the ultimate, honest assessment.</p>
+<section id="choosing-dataset-sizes" class="level3 page-columns page-full" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="choosing-dataset-sizes"><span class="header-section-number">4.4.1</span> Choosing Dataset Sizes</h3>
+<p>A common practical question is how large each split needs to be:</p>
 <ul>
-<li><p><strong>Training sets</strong>: as large as you can afford.</p></li>
-<li><p><strong>Validation/Dev sets</strong> with sizes from 1,000 to 10,000 examples are common. With 100 examples, you will have a good chance of detecting an improvement of 5%. With 10,000 examples, you will have a good chance of detecting an improvement of 0.1%. The size of that dataset should be at least as large as what is required by your targetted <a href="https://en.wikipedia.org/wiki/Confidence_interval">confidence interval</a>.</p></li>
-<li><p><strong>Test sets</strong> should be large enough to give high confidence in the overall performance of your system. One popular heuristic had been to use 30% of your data for your test set. This makes sense when you have, say, 100 to 10,000 examples but maybe less so when you have billions of training examples. Basically, think that you want to catch all possible edge cases of your system.</p></li>
+<li><strong>Training set</strong>: As large as you can afford.</li>
+<li><strong>Validation set</strong>: Sizes of <span class="math inline">1{,}000</span> to <span class="math inline">10{,}000</span> examples are common. With <span class="math inline">100</span> examples, you can reliably detect improvements of around <span class="math inline">5\%</span>; with <span class="math inline">10{,}000</span> examples, you can detect improvements as small as <span class="math inline">0.1\%</span>. More generally, the validation set should be large enough to achieve your targeted <a href="https://en.wikipedia.org/wiki/Confidence_interval">confidence interval</a>.</li>
+<li><strong>Test set</strong>: Large enough to give high confidence in the overall performance of your system and to cover its important edge cases. The classic heuristic of reserving <span class="math inline">20\%</span>–<span class="math inline">30\%</span> of the data for testing works well when you have hundreds or thousands of examples, but is unnecessary when you have millions or billions of training examples.</li>
 </ul>
-<p>Important: the test and dev sets should contain examples of what you ultimately want to perform well on, rather than whatever data you happen to have for training.</p>
+
+<div class="no-row-height column-margin column-container"><div class="marginnote marginnote-card" title="Distribution Match">
+<div class="marginnote-title"><i class="fa fa-info-circle"></i> DISTRIBUTION MATCH</div>
+<p>Both the validation and test sets must reflect the data distribution you ultimately want the system to perform well on—not merely whatever data happens to be convenient for training.</p>
+</div></div><p>When data is scarce and holding out a separate validation set would leave too little data for training, <strong><span class="math inline">k</span>-fold cross-validation</strong> is a standard alternative: the training data is partitioned into <span class="math inline">k</span> equal folds (typically <span class="math inline">k=5</span> or <span class="math inline">k=10</span>), the model is trained <span class="math inline">k</span> times—each time holding out a different fold for validation—and the validation metrics are averaged across all folds.</p>
+</section>
 </section>
 <section id="takeaways" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="takeaways"><span class="header-section-number">4.5</span> Takeaways</h2>
@@ -747,10 +723,10 @@ Example
 <p>Compute the accuracy and comment on the performance of the classifier.</p>
 </div>
 <div id="exr-04-multiclass" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.2</strong></span> Consider a multiclass classifier which produces the following results</p>
+<p><span class="theorem-title"><strong>Exercise 4.2</strong></span> Consider a multiclass classifier which produces the following results:</p>
 <pre><code>y_true = [0, 0, 1, 2, 2, 2, 1, 1, 0]
 y_pred = [1, 0, 1, 2, 1, 0, 1, 2, 0]</code></pre>
-<p>compute the confusion matrix, the accuracy, the micro precision and the macro precision.</p>
+<p>Compute the confusion matrix, the accuracy, the micro-precision, and the macro-precision.</p>
 </div>
 
 

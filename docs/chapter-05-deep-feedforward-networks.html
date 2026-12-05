@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -58,7 +58,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-485d01fc63b59abcd3ee1bf1e8e2748d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -597,7 +597,7 @@ Figure&nbsp;5.7: Output firing rate vs input intensity across noise levels (Gers
 </div></div><p>This thresholding behaviour is precisely what artificial activation functions aim to capture. The response curves in <a href="#fig-LIF-IvR" class="quarto-xref">Figure&nbsp;<span>5.7</span></a> are strikingly similar in shape to common activation functions like ReLU, Leaky ReLU, and Softplus. The figure also reveals that the precise shape of this response curve is influenced by the characteristics of the input signal, such as its noise level.</p>
 <p>This highlights a functional equivalence between the abstract models used in deep learning and the dynamics of biological spiking neurons. It is possible to convert a conventional Deep Neural Network (DNN) into an equivalent Spiking Neural Network (SNN). This is an active area of research, driven by the potential for SNNs to be implemented in highly energy-efficient hardware.</p>
 
-<div class="no-row-height column-margin column-container"><div class="seealso seealso-card">
+<div class="no-row-height column-margin column-container"><div class="seealso seealso-card" data-offset="0.5cm">
 <div class="seealso-title"><i class="fa fa-book-open"></i> SEE ALSO</div>
 <ul>
 <li>Sengupta et al.&nbsp;(2019): <a href="https://arxiv.org/abs/1806.04759">Going Deeper in Spiking Neural Networks</a> — Direct conversion of DNNs to low-power neuromorphic hardware.</li>
@@ -936,30 +936,22 @@ Figure&nbsp;5.15: Derivatives of common activation functions: Sigmoid, tanh, ReL
 <p>Sampling mini-batches injects gradient noise. This stochastic jitter helps the optimizer escape sharp, brittle local minima and steers parameters toward broader, flatter basins that generalize better.</p>
 </div></div><p>In the extreme case where the batch size is 1, the gradient is estimated based on a single sample at a time. This method is known as <strong>Stochastic Gradient Descent (SGD)</strong> (see <code>torch.optim.SGD</code> in PyTorch).</p>
 <p>Smaller batch sizes allow for more frequent weight updates, which can speed up convergence. The gradient estimate is also “noisier” because it is based on fewer samples. This noise can be beneficial, as it can help the optimiser escape from sharp, poor local minima. However, it can also make the convergence path erratic and prevent the optimiser from settling into a good minimum.</p>
+<p>An <strong>epoch</strong> is defined as one full pass through the entire training dataset. For a dataset of size <span class="math inline">n</span> and a batch size of <span class="math inline">B</span>, one epoch consists of <span class="math inline">n/B</span> gradient descent steps (or iterations). It is standard practice to shuffle the training data at the beginning of every epoch to ensure that the mini-batches are different each time, preventing cyclical behaviour and improving convergence.</p>
 <div id="fig-minibatch-gradient-cancellation" class="quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-minibatch-gradient-cancellation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/minibatch-gradient-cancellation.svg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-minibatch-gradient-cancellation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.16: Illustration of mini-batch gradient diversity and directional cancellation on a 2D logistic regression problem without bias. In data space (a), each data point <span class="math inline">\mathbf{x}_i</span> contributes an update step <span class="math inline">-\nabla_{\mathbf{w}} e_i = (y_i - p_i)\mathbf{x}_i</span> whose magnitude is proportional to its classification error. The misclassified positive points in Mini-batch <span class="math inline">\mathcal{B}_2</span> produce large, urgent update vectors, whereas confident points in <span class="math inline">\mathcal{B}_1</span> and <span class="math inline">\mathcal{B}_3</span> produce smaller adjustments. In weight update space (b), individual mini-batch update vectors <span class="math inline">-\mathbf{g}_{\mathcal{B}_k}</span> pull parameters in conflicting directions. When averaged across the full dataset, the opposing lateral components cancel out, shrinking the global full-batch update <span class="math inline">-\mathbf{g}_{\mathrm{full}}</span> into a smaller vector that rotates <span class="math inline">\mathbf{w}</span> towards the theoretical optimum <span class="math inline">\hat{\mathbf{w}}</span>.
+Figure&nbsp;5.16: Mini-batch gradient diversity on a 2D logistic regression model without bias. (a) Data space with the current decision boundary (<span class="math inline">\mathbf{w}^\top \mathbf{x} = 0</span>) and per-sample update contributions <span class="math inline">-\nabla_{\mathbf{w}} e_i = (y_i - p_i)\mathbf{x}_i</span>. (b) The corresponding mini-batch updates <span class="math inline">-\mathbf{g}_{\mathcal{B}_k}</span> in weight-update space and their average, the full-batch update <span class="math inline">-\mathbf{g}_{\mathrm{full}}</span> (centroid of the dashed triangle).
 </figcaption>
 </figure>
 </div>
-
-<div class="no-row-height column-margin column-container"><div class="marginnote marginnote-card" title="Feature Space vs. Parameter Space">
-<div class="marginnote-title"><i class="fa fa-info-circle"></i> FEATURE SPACE VS. PARAMETER SPACE</div>
-<p>In this 2D toy model without bias, parameter space and feature space happen to share the same two dimensions <span class="math inline">\mathbb{R}^2</span>, allowing individual sample updates to be drawn directly onto the data points in (a). In deep neural networks, parameter space has millions of dimensions and is fundamentally separate from the input space. However, the geometric principle is identical: different mini-batches pull network weights in disparate, conflicting directions. While an individual mini-batch produces a strong, exploratory update vector, averaging across the full dataset causes opposing components to cancel out, shrinking the global gradient.</p>
-</div></div><p>To see why individual mini-batches yield diverse, energetic updates while full-batch gradients shrink, consider a simple binary logistic regression classifier without bias: <span class="math display">
-  p_i = \sigma(\mathbf{w}^\top \mathbf{x}_i) = \frac{1}{1 + e^{-\mathbf{w}^\top \mathbf{x}_i}}
-</span> Under the binary cross-entropy loss <span class="math inline">e_i(\mathbf{w}) = -y_i \ln p_i - (1 - y_i)\ln(1 - p_i)</span>, the gradient with respect to <span class="math inline">\mathbf{w}</span> for an individual observation <span class="math inline">(\mathbf{x}_i, y_i)</span> is: <span class="math display">
-  \nabla_{\mathbf{w}} e_i = (p_i - y_i)\,\mathbf{x}_i \implies -\nabla_{\mathbf{w}} e_i = (y_i - p_i)\,\mathbf{x}_i
-</span> This update expression highlights two key geometric properties:</p>
-<ol type="1">
-<li><strong>Direction and Error Scaling</strong>: The update direction points along <span class="math inline">+\mathbf{x}_i</span> for positive samples (<span class="math inline">y_i = 1</span>) and along <span class="math inline">-\mathbf{x}_i</span> for negative samples (<span class="math inline">y_i = 0</span>). Its magnitude is proportional to the prediction error <span class="math inline">|y_i - p_i|</span>. Misclassified observations produce large, urgent parameter updates, whereas well-classified, confident points yield negligible adjustments.</li>
-<li><strong>Directional Diversity and Cancellation</strong>: As illustrated in <a href="#fig-minibatch-gradient-cancellation" class="quarto-xref">Figure&nbsp;<span>5.16</span></a>, different clusters of data pull parameters in sharply conflicting directions. An individual mini-batch (such as <span class="math inline">\mathcal{B}_2</span>) composed of struggling or misclassified points produces a large gradient vector demanding an aggressive correction. Meanwhile, another mini-batch (<span class="math inline">\mathcal{B}_1</span>) pulls in the opposite lateral direction. When calculating the full-batch gradient over the entire dataset, these opposing lateral pulls cancel each other out. As a result, the global gradient <span class="math inline">-\mathbf{g}_{\mathrm{full}}</span> shrinks to a much smaller magnitude, dampening the effective step size unless the learning rate is scaled up.</li>
-</ol>
-<p>An <strong>epoch</strong> is defined as one full pass through the entire training dataset. For a dataset of size <span class="math inline">n</span> and a batch size of <span class="math inline">B</span>, one epoch consists of <span class="math inline">n/B</span> gradient descent steps (or iterations). It is standard practice to shuffle the training data at the beginning of every epoch to ensure that the mini-batches are different each time, preventing cyclical behaviour and improving convergence.</p>
+<div id="exm-minibatch-gradients" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5.2 (Mini-Batch Gradients in 2D Logistic Regression)</strong></span> Consider a 2D binary logistic regression classifier without bias, <span class="math inline">p_i = \sigma(\mathbf{w}^\top \mathbf{x}_i) = (1 + e^{-\mathbf{w}^\top \mathbf{x}_i})^{-1}</span>. Under binary cross-entropy loss <span class="math inline">e_i(\mathbf{w}) = -y_i \ln p_i - (1 - y_i)\ln(1 - p_i)</span>, the update contribution of a single observation <span class="math inline">(\mathbf{x}_i, y_i)</span> is: <span class="math display">
+  -\nabla_{\mathbf{w}} e_i = (y_i - p_i)\,\mathbf{x}_i
+</span> Each sample pulls <span class="math inline">\mathbf{w}</span> along <span class="math inline">+\mathbf{x}_i</span> (if <span class="math inline">y_i = 1</span>) or <span class="math inline">-\mathbf{x}_i</span> (if <span class="math inline">y_i = 0</span>) with magnitude <span class="math inline">|y_i - p_i|\,\|\mathbf{x}_i\|</span>, so misclassified points dominate the update. As shown in <a href="#fig-minibatch-gradient-cancellation" class="quarto-xref">Figure&nbsp;<span>5.16</span></a>, different mini-batches therefore pull <span class="math inline">\mathbf{w}</span> in different directions around the full-batch average <span class="math inline">-\mathbf{g}_{\mathrm{full}}</span>: each random mini-batch gives an unbiased but noisy estimate (<span class="math inline">\mathbb{E}[\mathbf{g}_{\mathcal{B}}] = \mathbf{g}_{\mathrm{full}}</span>), while averaging over the full dataset cancels the orthogonal noise.</p>
+</div>
 </section>
 <section id="more-advanced-gradient-descent-optimisers" class="level3 page-columns page-full" data-number="5.8.2">
 <h3 data-number="5.8.2" class="anchored" data-anchor-id="more-advanced-gradient-descent-optimisers"><span class="header-section-number">5.8.2</span> More Advanced Gradient Descent Optimisers</h3>
@@ -1023,18 +1015,18 @@ Figure&nbsp;5.17: Stochastic Gradient Descent oscillating across steep ravine wa
 <h2 data-number="5.10" class="anchored" data-anchor-id="dropout-noise"><span class="header-section-number">5.10</span> Dropout &amp; Noise</h2>
 <p>One of the most effective ways to combat overfitting is to train on more data. When collecting more data is not feasible, we can artificially augment the existing dataset. A simple way to do this is to create new training examples by adding a small amount of random noise (e.g., from a Gaussian distribution) to the input features of the original samples.</p>
 <p>This idea can be taken a step further by injecting noise not just at the input layer, but also to the activations of the hidden units during the training process.</p>
-<p>A very effective and widely used regularisation technique that builds on this idea is <strong>dropout</strong>. During each training step, dropout randomly sets the output of a fraction of the units in a layer to zero. This is equivalent to training a large ensemble of smaller networks that share weights, which prevents complex co-adaptations between neurons and forces the network to learn more robust features.</p>
 
 <div class="no-row-height column-margin column-container"><div class="marginnote marginnote-card" title="Intuition: Implicit Ensembling">
 <div class="marginnote-title"><i class="fa fa-lightbulb"></i> INTUITION: IMPLICIT ENSEMBLING</div>
 <p>Dropout with probability <span class="math inline">p</span> samples one of <span class="math inline">2^d</span> possible thinned subnetworks per update. At test time, using all weights approximates the geometric ensemble average across this exponential family.</p>
-</div><div class="seealso seealso-card" data-offset="2.4cm">
+</div></div><p>A very effective and widely used regularisation technique that builds on this idea is <strong>dropout</strong>. During each training step, dropout randomly sets the output of a fraction of the units in a layer to zero. This is equivalent to training a large ensemble of smaller networks that share weights, which prevents complex co-adaptations between neurons and forces the network to learn more robust features.</p>
+
+<div class="no-row-height column-margin column-container"><div class="seealso seealso-card">
 <div class="seealso-title"><i class="fa fa-book-open"></i> SEE ALSO</div>
 <ul>
 <li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Dropout.html">PyTorch docs for Dropout</a></li>
 </ul>
-</div></div>
-</section>
+</div></div></section>
 <section id="monitoring-and-training-diagnostics" class="level2 page-columns page-full" data-number="5.11">
 <h2 data-number="5.11" class="anchored" data-anchor-id="monitoring-and-training-diagnostics"><span class="header-section-number">5.11</span> Monitoring and Training Diagnostics</h2>
 <p>Training a deep neural network can be a lengthy process, taking anywhere from hours to several days or even weeks. It is therefore essential to carefully monitor the process to ensure it is proceeding correctly. Tracking metrics like the loss function over time is crucial for diagnosing potential problems.</p>

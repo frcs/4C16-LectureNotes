@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-485d01fc63b59abcd3ee1bf1e8e2748d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -117,7 +117,7 @@ window.Quarto = {
 <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating slimcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -347,7 +347,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./note-01-error-loss-likelihood.html">Appendices</a></li><li class="breadcrumb-item"><a href="./note-01-error-loss-likelihood.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Relationship between Error, Loss Function and Maximum Likelihood</span></a></li></ol></nav>
 <div class="quarto-title">
@@ -377,17 +377,17 @@ window.Quarto = {
 <p>Let’s assume that the error follows a Gaussian distribution, <em>i.e.</em> that <span class="math inline">\varepsilon_i \sim \mathcal{N}(0, \sigma^2)</span>. <span class="math display">\begin{equation}
 p({\varepsilon}_i) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{{\varepsilon_i}^2}{2\sigma^2}\right)
 \end{equation}</span></p>
-<div id="fig-note-01-gaussian" class="quarto-float quarto-figure quarto-figure-left anchored">
+
+<div class="no-row-height column-margin column-container"><div id="fig-note-01-gaussian" class="quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-note-01-gaussian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/gaussianlaplace.svg" class="img-fluid figure-img" style="width:26em">
+<img src="figures/gaussianlaplace.svg" class="img-fluid figure-img" style="width:13em">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-note-01-gaussian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;A.1: Propability Density Functions corresponding to a Gaussian and a Laplace error prediction distribution.
 </figcaption>
 </figure>
-</div>
-<p>We can measure the <em>likelihood</em> to have <span class="math inline">y_i</span> given <span class="math inline">\mathbf{x}_i</span>. It is given by: <span class="math display">\begin{equation}
+</div></div><p>We can measure the <em>likelihood</em> to have <span class="math inline">y_i</span> given <span class="math inline">\mathbf{x}_i</span>. It is given by: <span class="math display">\begin{equation}
 p(y_i|\mathbf{x}_i, \mathbf{w}) = p(\varepsilon_i =  \mathbf{x}_i^{\top}\mathbf{w}  - y_i) = \frac{1}{\sqrt{2\pi\sigma^2}}\mathrm{exp}\left(\frac{(\mathbf{x}_i^{\top}\mathbf{w}  - y_i)^2}{2\sigma^2}\right)
 \end{equation}</span> Assuming independence of the error terms <span class="math inline">\epsilon_i</span>, the combined likelihood to have all outputs <span class="math inline">\mathbf{y}</span> given all data <span class="math inline">\mathbf{X}</span> is given by</p>
 <p><span class="math display">

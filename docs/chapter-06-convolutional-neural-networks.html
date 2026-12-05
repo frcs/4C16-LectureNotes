@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -73,7 +73,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-485d01fc63b59abcd3ee1bf1e8e2748d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -432,7 +432,7 @@ window.Quarto = {
 </div></div><p>They are inspired by the organisation of the visual cortex and mathematically based on a well understood signal processing tool: signal filtering by convolution.</p>
 <p>Convnets gained popularity with LeNet-5, a pioneering 7-level convolutional network by LeCun et al.&nbsp;(1998) that was successfully applied on the MNIST dataset. They were also at the heart of AlexNet (Alex Krizhevsky et al., 2012), the network that started the deep learning revolution.</p>
 
-<div class="no-row-height column-margin column-container"><div class="seealso seealso-card">
+<div class="no-row-height column-margin column-container"><div class="seealso seealso-card" data-offset="1.3cm">
 <div class="seealso-title"><i class="fa fa-book-open"></i> SEE ALSO</div>
 <ul>
 <li>LeCun et al.&nbsp;(1998): <a href="http://vision.stanford.edu/cs598_spring07/papers/Lecun98.pdf">Gradient-Based Learning Applied to Document Recognition</a></li>
@@ -896,9 +896,9 @@ Figure&nbsp;6.12: Original image resized to <span class="math inline">3 \times 2
 </figcaption>
 </figure>
 </div></div><p>Below are shown the output of some of the layers of this network.</p>
-<div id="fig-block1-conv2" class="quarto-layout-panel">
+<div id="fig-vgg16-feature-maps" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-block1-conv2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="fig-vgg16-feature-maps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 16.7%;justify-content: center;">
 <p><img src="figures/bird-block1_conv2-0.jpg" class="img-fluid figure-img"></p>
@@ -919,15 +919,6 @@ Figure&nbsp;6.12: Original image resized to <span class="math inline">3 \times 2
 <p><img src="figures/bird-block1_conv2-25.jpg" class="img-fluid figure-img"></p>
 </div>
 </div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-block1-conv2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.13: A few output images from the 64 filters of <code>block1_conv2</code> (size <span class="math inline">64 \times 224 \times 224</span>)
-</figcaption>
-</figure>
-</div>
-<div id="fig-block2-conv2" class="quarto-layout-panel">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-block2-conv2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 16.7%;justify-content: center;">
 <p><img src="figures/bird-block2_conv2-0.jpg" class="img-fluid figure-img"></p>
@@ -948,15 +939,6 @@ Figure&nbsp;6.13: A few output images from the 64 filters of <code>block1_conv2<
 <p><img src="figures/bird-block2_conv2-25.jpg" class="img-fluid figure-img"></p>
 </div>
 </div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-block2-conv2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.14: A few output images from the 128 filters of <code>block2_conv2</code> (size $112 $)
-</figcaption>
-</figure>
-</div>
-<div id="fig-block3-conv3" class="quarto-layout-panel">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-block3-conv3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 16.7%;justify-content: center;">
 <p><img src="figures/bird-block3_conv3-0.jpg" class="img-fluid figure-img"></p>
@@ -977,15 +959,6 @@ Figure&nbsp;6.14: A few output images from the 128 filters of <code>block2_conv2
 <p><img src="figures/bird-block3_conv3-25.jpg" class="img-fluid figure-img"></p>
 </div>
 </div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-block3-conv3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.15: A few output images from the 256 filters of <code>block3_conv3</code> (size <span class="math inline">56 \times 56</span>)
-</figcaption>
-</figure>
-</div>
-<div id="fig-block4-conv3" class="quarto-layout-panel">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-block4-conv3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 16.7%;justify-content: center;">
 <p><img src="figures/bird-block4_conv3-0.jpg" class="img-fluid figure-img"></p>
@@ -1006,15 +979,6 @@ Figure&nbsp;6.15: A few output images from the 256 filters of <code>block3_conv3
 <p><img src="figures/bird-block4_conv3-25.jpg" class="img-fluid figure-img"></p>
 </div>
 </div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-block4-conv3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.16: A few output images from the 512 filters of <code>block4_conv3</code> (size <span class="math inline">28 \times 28</span>)
-</figcaption>
-</figure>
-</div>
-<div id="fig-block5-conv3" class="quarto-layout-panel">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-block5-conv3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 16.7%;justify-content: center;">
 <p><img src="figures/bird-block5_conv3-0.jpg" class="img-fluid figure-img"></p>
@@ -1036,14 +1000,14 @@ Figure&nbsp;6.16: A few output images from the 512 filters of <code>block4_conv3
 </div>
 </div>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-block5-conv3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.17: A few output images from the 512 filters of <code>block5_conv3</code> (size <span class="math inline">14 \times 14</span>)
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vgg16-feature-maps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.13: Sample feature-map activations across VGG16 convolutional blocks (top to bottom): <code>block1_conv2</code> (<span class="math inline">64 \times 224 \times 224</span>), <code>block2_conv2</code> (<span class="math inline">128 \times 112 \times 112</span>), <code>block3_conv3</code> (<span class="math inline">256 \times 56 \times 56</span>), <code>block4_conv3</code> (<span class="math inline">512 \times 28 \times 28</span>), and <code>block5_conv3</code> (<span class="math inline">512 \times 14 \times 14</span>).
 </figcaption>
 </figure>
 </div>
 <p>As can be seen, the output of the filters become more and more sparse, that is, for the last layer, most of entries are filled with zeros and only a few features show a high response. This is promising as it helps classification if there is a clear separation between each of the features. In this case, the third filter in the last row seem to pick up the bird’s head and eyes.</p>
 
-<div class="no-row-height column-margin column-container"><div class="marginnote marginnote-card" title="Intuition" data-offset="4cm">
+<div class="no-row-height column-margin column-container"><div class="marginnote marginnote-card" title="Intuition">
 <div class="marginnote-title"><i class="fa fa-lightbulb"></i> INTUITION</div>
 <p><strong>Hierarchical Visual Features</strong>: Early conv layers respond to localized edge orientations and color transitions; intermediate layers capture textures and motifs; deep layers activate on complex class-specific structures (e.g.&nbsp;eyes, beaks).</p>
 </div></div></section>
@@ -1061,10 +1025,10 @@ Figure&nbsp;6.17: A few output images from the 512 filters of <code>block5_conv3
 <div id="fig-cnn-visualisation" class="quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cnn-visualisation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/cnn-visualisation-top-receptive-fields.jpg" class="img-fluid figure-img" style="width:44em">
+<img src="figures/cnn-visualisation-top-receptive-fields.jpg" class="img-fluid figure-img" style="width:42em">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cnn-visualisation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.18: Images that maximise the output of 6 filters of AlexNet. The activation values and the receptive field of the particular neuron are shown in white. [Ross Girshick et al.]
+Figure&nbsp;6.14: Images that maximise the output of 6 filters of AlexNet. The activation values and the receptive field of the particular neuron are shown in white. [Ross Girshick et al.]
 </figcaption>
 </figure>
 </div>
@@ -1091,38 +1055,16 @@ Figure&nbsp;6.18: Images that maximise the output of 6 filters of AlexNet. The a
 <div class="marginnote-title"><i class="fa fa-lightbulb"></i> ANALOGY</div>
 <p><strong>Activation Maximization</strong>: Standard training performs gradient descent on weights <span class="math inline">\mathbf{W}</span> to minimize loss <span class="math inline">\mathcal{L}(\mathbf{W})</span>. Feature synthesis freezes <span class="math inline">\mathbf{W}</span> and performs gradient <strong>ascent</strong> on pixel values <span class="math inline">\mathbf{x}</span> to maximize a specific neuron activation <span class="math inline">a_k(\mathbf{x})</span>.</p>
 </div></div><p>A few examples of optimised input images for VGG16 are presented below (see <a href="https://blog.keras.io/category/demo.html">here</a>):</p>
-<div id="fig-vgg16_filters_overview_conv1.jpg" class="quarto-float quarto-figure quarto-figure-left anchored">
+<div id="fig-vgg16-filters-overview" class="quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-vgg16_filters_overview_conv1.jpg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/vgg16_filters_overview_conv1.jpg" class="img-fluid figure-img" style="width:40em">
+<div aria-describedby="fig-vgg16-filters-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/vgg16_filters_overview.jpg" class="img-fluid figure-img" style="width:40em">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-vgg16_filters_overview_conv1.jpg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.19
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vgg16-filters-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.15: Visualisation of selected VGG16 convolutional filters (<code>conv1_1</code> through <code>conv5_1</code>) obtained via activation maximisation. The first layers pick up low-level features (e.g., edges and corners), whereas deeper layers respond to increasingly complex texture patterns. A classifier linearly combines these filter responses to produce the logits for each class.
 </figcaption>
 </figure>
 </div>
-<div id="fig-vgg16_filters_overview_conv2.jpg" class="quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-vgg16_filters_overview_conv2.jpg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/vgg16_filters_overview_conv2.jpg" class="img-fluid figure-img" style="width:40em">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-vgg16_filters_overview_conv2.jpg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.20
-</figcaption>
-</figure>
-</div>
-<div id="fig-vgg16_filters_overview_conv3.jpg" class="quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-vgg16_filters_overview_conv3.jpg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/vgg16_filters_overview_conv3.jpg" class="img-fluid figure-img" style="width:40em">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-vgg16_filters_overview_conv3.jpg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.21
-</figcaption>
-</figure>
-</div>
-<p>As can be seen, the visual features picked up by the first layers are very low-level (eg. edges, corners), but as the process goes deeper, the features pick up much more complex texture patterns.</p>
-<p>A classifier would linearly combine the responses to these filters to produce the logits for each class.</p>
 </section>
 </section>
 <section id="takeaways" class="level2" data-number="6.8">

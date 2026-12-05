@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -58,7 +58,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-485d01fc63b59abcd3ee1bf1e8e2748d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -761,13 +761,6 @@ Figure&nbsp;3.11: Decision boundaries for SVMs with RBF kernels. The gamma param
 </section>
 <section id="takeaways" class="level2 page-columns page-full" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="takeaways"><span class="header-section-number">3.6</span> Takeaways</h2>
-<ul>
-<li><p>Random Forests and SVMs with an RBF kernel can be very effective when the dataset is relatively small (e.g.&nbsp;fewer than tens of thousands of observations).</p></li>
-<li><p>Different classifiers embody different <strong>inductive biases</strong>: <span class="math inline">k</span>-NN relies on local similarity, decision trees rely on axis-aligned splits, and linear SVMs favour large-margin linear separators.</p></li>
-<li><p>Classical machine learning often relies on <strong>feature engineering</strong> to augment or transform the representation of the data.</p></li>
-<li><p>The <strong>kernel trick</strong> provides a way to engineer high-dimensional feature representations without explicitly constructing them, by instead defining a notion of similarity through a kernel function.</p></li>
-<li><p>As we will see, <strong>neural networks take this idea one step further</strong> by learning useful representations directly from data, rather than requiring us to design all the features by hand.</p></li>
-</ul>
 
 <div class="no-row-height column-margin column-container"><div class="seealso seealso-card">
 <div class="seealso-title"><i class="fa fa-book-open"></i> SEE ALSO</div>
@@ -776,7 +769,14 @@ Figure&nbsp;3.11: Decision boundaries for SVMs with RBF kernels. The gamma param
 <li><a href="https://goo.gl/hY1Bpn">Laurent El Ghaoui’s lecture at Berkeley</a></li>
 <li><a href="https://goo.gl/73iBdx">Eric Kim’s Python tutorial on SVM</a></li>
 </ul>
-</div></div></section>
+</div></div><ul>
+<li><p>Random Forests and SVMs with an RBF kernel can be very effective when the dataset is relatively small (e.g.&nbsp;fewer than tens of thousands of observations).</p></li>
+<li><p>Different classifiers embody different <strong>inductive biases</strong>: <span class="math inline">k</span>-NN relies on local similarity, decision trees rely on axis-aligned splits, and linear SVMs favour large-margin linear separators.</p></li>
+<li><p>Classical machine learning often relies on <strong>feature engineering</strong> to augment or transform the representation of the data.</p></li>
+<li><p>The <strong>kernel trick</strong> provides a way to engineer high-dimensional feature representations without explicitly constructing them, by instead defining a notion of similarity through a kernel function.</p></li>
+<li><p>As we will see, <strong>neural networks take this idea one step further</strong> by learning useful representations directly from data, rather than requiring us to design all the features by hand.</p></li>
+</ul>
+</section>
 <section id="exercises" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
 <div id="exr-03-feature-scaling-knn" class="theorem exercise">
